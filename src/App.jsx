@@ -10,8 +10,11 @@ function App() {
     aumentarCantidad,
     restarCantidad,
     vaciarCarrito,
+    isEmpty,
+    carritoTotal,
     Toaster,
   } = useCarrito();
+  //No se usa useCarrito en otro componente aparte porque si es asi lo tomaria como un nuevo state que es carrito
 
   return (
     <>
@@ -21,6 +24,8 @@ function App() {
         aumentarCantidad={aumentarCantidad}
         restarCantidad={restarCantidad}
         vaciarCarrito={vaciarCarrito}
+        isEmpty={isEmpty}
+        carritoTotal={carritoTotal}
       />
       <main className="container-xl mt-5">
         <h2 className="text-center">Nuestra Colección</h2>

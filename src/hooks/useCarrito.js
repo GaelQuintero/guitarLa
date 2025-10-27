@@ -1,5 +1,8 @@
 //El uso de state es asincrono, lo que esta en la funcion que modifica los valores de los state se ejecuta unos ms despues si se manda a llamar otra funcion dentro de esa misma
 import { useState, useEffect } from "react";
+//UseMemo es como computed de livewire, almacena en cache el resultado y no cambia hasta que el valor que le cambies sea distinto, useMemo hace que ya no sean funciones y se pasen como variables
+//Solo renderiza una ves asi mejorando el rendimiento
+import { useMemo } from "react";
 import { db } from '../data/db'
 import { toast, Toaster } from "sonner";
 
@@ -71,6 +74,11 @@ const useCarrito = () => {
     }
 
 
+    //State derivado
+    const isEmpty = useMemo(() => carrito.length === 0, [carrito]);
+    const carritoTotal = useMemo(() => carrito.reduce((total, item) => total + item.quantity * item.price, 0), [carrito]);
+
+
     return {
         data,
         carrito,
@@ -79,6 +87,8 @@ const useCarrito = () => {
         aumentarCantidad,
         restarCantidad,
         vaciarCarrito,
+        isEmpty,
+        carritoTotal,
         Toaster
     }
 }
