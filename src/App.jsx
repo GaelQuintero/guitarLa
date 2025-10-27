@@ -5,16 +5,16 @@ import Guitar from "./components/Guitar";
 import { db } from "./data/db";
 import { toast, Toaster } from "sonner";
 function App() {
-  const [data, setData] = useState(db);
-  const [carrito, setCarrito] = useState(initialCarrito);
-
+  
   //funcion para obtener los productos del localStorage y pasarlos al state inicial
   const initialCarrito = () => {
     const localStorageCarrito = localStorage.getItem("carrito");
     //Se uso JSON.parse para convertirlo a object ya que en localstorage solo se pueden almacenar cosas en string
     return localStorageCarrito ? JSON.parse(localStorageCarrito) : [];
   };
-
+  
+  const [data, setData] = useState(db);
+  const [carrito, setCarrito] = useState(initialCarrito);
   //En esta ocasion usamos useEffect para hacer que se inicialice el carrito como [] y asi poder agregarlo al localstorage sin problemas
   useEffect(() => {
     localStorage.setItem("carrito", JSON.stringify(carrito));
